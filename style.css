@@ -1,0 +1,117 @@
+:root {
+  --bg: #f5f3fc;
+  --ink: #241b45;
+  --muted: #655d85;
+  --accent: #e5476f;
+  --accent-dark: #c9325a;
+  --card: #ffffff;
+  --line: #e1dcf2;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+a { color: var(--accent-dark); }
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px 6vw;
+  background: rgba(245, 243, 252, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.nav nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+.nav nav a:hover { color: var(--accent); }
+
+/* Sections */
+section { max-width: 860px; margin: 0 auto; padding: 72px 6vw; }
+h2 { font-size: 1.7rem; margin-bottom: 18px; }
+section p { color: var(--muted); max-width: 62ch; margin-bottom: 14px; }
+
+/* Hero */
+.hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; }
+.hello { color: var(--accent-dark); font-weight: 600; margin-bottom: 0; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.15; margin: 4px 0 10px; }
+.role { font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+.intro { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover { transform: translateY(-3px); background: var(--ink); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+/* Hero entrance: the one orchestrated animation */
+.hero > * { opacity: 0; transform: translateY(18px); animation: rise 0.7s ease forwards; }
+.hero > :nth-child(2) { animation-delay: 0.1s; }
+.hero > :nth-child(3) { animation-delay: 0.2s; }
+.hero > :nth-child(4) { animation-delay: 0.3s; }
+.hero > :nth-child(5) { animation-delay: 0.4s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Skills */
+.skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.skills li {
+  padding: 8px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.skills li:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+
+/* Projects */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(36, 27, 69, 0.12); }
+.card h3 { margin-bottom: 8px; }
+.card p { font-size: 0.95rem; }
+.links { display: flex; gap: 16px; font-weight: 600; font-size: 0.95rem; }
+.soon { color: var(--muted); font-weight: 500; }
+
+/* Contact */
+.contact { list-style: none; padding: 0; }
+.contact li { margin-bottom: 8px; overflow-wrap: anywhere; }
+
+footer { text-align: center; padding: 28px; color: var(--muted); border-top: 1px solid var(--line); }
+
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero > * { animation: none; opacity: 1; transform: none; }
+  .btn, .card, .skills li { transition: none; }
+}
